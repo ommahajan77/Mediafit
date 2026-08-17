@@ -78,7 +78,7 @@ export default function AppLayout({
                     className="text-xl font-bold tracking-tight text-[#EDEAE3]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
-                    Cloudinary Showcase
+                    MediaFit 
                   </span>
                 </div>
               </Link>
