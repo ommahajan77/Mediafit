@@ -1,36 +1,196 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 MEDIAFIT
 
-## Getting Started
+**MEDIAFIT** is a modern media optimization platform that helps you **resize, compress, and optimize images and videos** for different platforms and use cases.
 
-First, run the development server:
+Whether you need the perfect **WhatsApp DP, Instagram profile picture, social-media dimensions, or a smaller video file**, MEDIAFIT makes media optimization simple and fast.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+* 🎥 **Video Compression** — Reduce video file size while maintaining quality.
+* 🖼️ **Image Resizing** — Resize images to the exact dimensions you need.
+* 👤 **WhatsApp DP** — Optimize images for WhatsApp profile pictures.
+* 📸 **Instagram Profile** — Prepare images for Instagram profile pictures.
+* 📐 **Custom Dimensions** — Resize media using custom width and height.
+* 📦 **File Size Optimization** — Compare original and compressed file sizes.
+* 🎞️ **Video Preview** — Preview uploaded videos before downloading.
+* ☁️ **Cloud Storage** — Store and manage uploaded media using Cloudinary.
+* 🔐 **Authentication** — Secure authentication with Clerk.
+* 📊 **Compression Statistics** — View original size, compressed size, and compression percentage.
+* 📱 **Responsive UI** — Works across desktop, tablet, and mobile devices.
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* DaisyUI
+* Lucide React
+
+### Backend
+
+* Next.js API Routes
+* Prisma ORM
+* PostgreSQL
+* Cloudinary
+
+### Authentication
+
+* Clerk
+
+### Tools
+
+* Git
+* GitHub
+* VS Code
+* Axios
+
+## 🏗️ Architecture
+
+```text
+                    ┌─────────────────┐
+                    │     MEDIAFIT    │
+                    │    Next.js App  │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┴──────────────┐
+              │                             │
+       ┌──────▼──────┐               ┌──────▼──────┐
+       │    Clerk    │               │  Cloudinary │
+       │    Auth     │               │ Media Store │
+       └─────────────┘               └──────┬──────┘
+                                            │
+                                     ┌──────▼──────┐
+                                     │   Prisma    │
+                                     │     ORM     │
+                                     └──────┬──────┘
+                                            │
+                                     ┌──────▼──────┐
+                                     │ PostgreSQL  │
+                                     │   Database  │
+                                     └─────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+MEDIAFIT/
+│
+├── app/
+│   ├── api/
+│   │   ├── video-upload/
+│   │   └── videos/
+│   │
+│   ├── home/
+│   ├── video-upload/
+│   └── ...
+│
+├── components/
+│   └── VideoCard.tsx
+│
+├── prisma/
+│   └── schema.prisma
+│
+├── lib/
+│   └── ...
+│
+├── public/
+│
+├── types/
+│   └── ...
+│
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🗄️ Database
 
-## Learn More
+MEDIAFIT uses **PostgreSQL** with **Prisma ORM** to manage application data.
 
-To learn more about Next.js, take a look at the following resources:
+The `Video` model stores information such as:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+id
+title
+description
+publicId
+originalSize
+compressedSize
+duration
+createdAt
+updatedAt
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Prisma migrations keep the database schema synchronized with the application.
 
-## Deploy on Vercel
+## ☁️ Cloudinary
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MEDIAFIT uses **Cloudinary** for media storage and media delivery.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+It supports transformations such as:
+
+* Image resizing
+* Image cropping
+* Image optimization
+* Video previews
+* Video transformations
+* Optimized media delivery
+
+## 🔐 Authentication
+
+Authentication is handled using **Clerk**, providing secure user authentication and protected application routes.
+
+## 📊 Compression
+
+MEDIAFIT compares original and compressed file sizes to calculate the compression percentage.
+
+Example:
+
+```text
+Original Size      : 20 MB
+Compressed Size    : 8 MB
+Compression        : 60%
+```
+
+## 🎯 Future Improvements
+
+* [ ] Batch image compression
+* [ ] Batch video compression
+* [ ] More social-media presets
+* [ ] YouTube thumbnail resizing
+* [ ] LinkedIn profile/banner sizing
+* [ ] Twitter/X image presets
+* [ ] WebP/AVIF conversion
+* [ ] Video format conversion
+* [ ] Drag-and-drop uploads
+* [ ] Download optimized files as ZIP
+* [ ] Media processing history
+* [ ] User storage dashboard
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes.
+4. Commit your changes.
+5. Push your branch.
+6. Open a Pull Request.
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+## 👨‍💻 Author
+
+**Om Mahajan**
+
+Built with ❤️ using Next.js, TypeScript, Prisma, PostgreSQL, Cloudinary, and Clerk.
+
+---
+
+⭐ If you find MEDIAFIT useful, consider giving the repository a star!
